@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: mona-leads-janeiro-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mona-leads-janeiro-2027
+          property: connectionString
+      - key: ADMIN_KEY
+        generateValue: true
+databases:
+  - name: mona-leads-janeiro-2027
+    plan: free
+    region: oregon
+    databaseName: mona_leads_janeiro_2027
+    user: mona_leads_janeiro_2027_user
